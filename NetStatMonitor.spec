@@ -5,7 +5,7 @@ a = Analysis(
     ['netstat_monitor.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('logo_light.png', '.'), ('logo_dark.png', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

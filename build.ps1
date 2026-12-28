@@ -14,5 +14,12 @@ if (Test-Path ".\icon.ico") {
     Write-Host "Drop your icon.ico in this folder and re-run build.ps1 to embed it."
 }
 
+foreach ($f in @("logo_light.png", "logo_dark.png")) {
+    if (Test-Path ".\$f") {
+        $pyArgs += @("--add-data", "$f;.")
+        Write-Host "Bundling $f" -ForegroundColor Green
+    }
+}
+
 python @pyArgs netstat_monitor.py
 Write-Host "Done -> dist\NetStatMonitor.exe" -ForegroundColor Green

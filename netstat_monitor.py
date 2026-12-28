@@ -9,6 +9,7 @@ from datetime import datetime
 from tkinter import ttk
 
 import customtkinter as ctk
+from PIL import Image
 
 APP_NAME = "Network Monitor"
 VERSION = "1.0.0"
@@ -211,22 +212,32 @@ class NetStatMonitor(ctk.CTk):
         top = ctk.CTkFrame(self, corner_radius=0, fg_color="transparent")
         top.pack(fill="x", padx=12, pady=(12, 4))
 
-        ctk.CTkButton(top, text="Refresh", width=90, fg_color=ACCENT,
-                      hover_color=ACCENT_HOVER,
-                      command=self.refresh).pack(side="left")
-        ctk.CTkButton(top, text="Add to safe list", width=120, fg_color=ACCENT,
-                      hover_color=ACCENT_HOVER,
-                      command=self._mark_safe).pack(side="left", padx=(8, 0))
-        ctk.CTkButton(top, text="Remove from safe list", width=150,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                      command=self._mark_unsafe).pack(side="left", padx=(8, 0))
+        self._load_logo(top)
+
+        self._btn_font = ctk.CTkFont(family="Segoe UI", size=11, weight="bold")
+        b1 = ctk.CTkButton(top, text="REFRESH", width=100, font=self._btn_font,
+                           fg_color=ACCENT, hover_color=ACCENT_HOVER,
+                           command=self.refresh)
+        b1.pack(side="left")
+        b2 = ctk.CTkButton(top, text="ADD TO SAFE LIST", width=140,
+                           font=self._btn_font, fg_color=ACCENT,
+                           hover_color=ACCENT_HOVER,
+                           command=self._mark_safe)
+        b2.pack(side="left", padx=(8, 0))
+        b3 = ctk.CTkButton(top, text="REMOVE FROM SAFE LIST", width=170,
+                           font=self._btn_font, fg_color=ACCENT,
+                           hover_color=ACCENT_HOVER,
+                           command=self._mark_unsafe)
+        b3.pack(side="left", padx=(8, 0))
         ctk.CTkSwitch(top, text="Auto-refresh (10s)",
                       variable=self.auto_var).pack(side="left", padx=16)
 
-        self.theme_btn = ctk.CTkButton(top, text="", width=110, fg_color=ACCENT,
+        self.theme_btn = ctk.CTkButton(top, text="", width=110,
+                                       font=self._btn_font, fg_color=ACCENT,
                                        hover_color=ACCENT_HOVER,
                                        command=self._toggle_theme)
         self.theme_btn.pack(side="right", padx=(8, 0))
+        self._buttons = [b1, b2, b3, self.theme_btn]
         self.status_lbl = ctk.CTkLabel(top, text="Loading process info…",
                                        text_color="gray")
         self.status_lbl.pack(side="right", padx=(8, 0))
@@ -332,7 +343,9 @@ class NetStatMonitor(ctk.CTk):
                           activebackground=pal["sel"],
                           activeforeground=pal["sel_fg"])
         self.status_lbl.configure(text_color=pal["muted"])
-        self.theme_btn.configure(text="Light mode" if self.dark else "Dark mode")
+        self.theme_btn.configure(text="LIGHT MODE" if self.dark else "DARK MODE")
+        for b in self._buttons:
+            b.configure(text_color="#202020" if self.dark else "#ffffff")
         self._set_titlebar_dark(self.dark)
 
     def _set_titlebar_dark(self, dark):
@@ -352,6 +365,20 @@ class NetStatMonitor(ctk.CTk):
         try:
             if os.path.exists(ICON_FILE):
                 self.iconbitmap(ICON_FILE)
+        except Exception:
+            pass
+
+    def _load_logo(self, parent):
+        try:
+            base = getattr(sys, "_MEIPASS",
+                           os.path.dirname(os.path.abspath(sys.argv[0])))
+            light = Image.open(os.path.join(base, "logo_light.png")).convert("RGBA")
+            dark = Image.open(os.path.join(base, "logo_dark.png")).convert("RGBA")
+            h = 34
+            self._logo = ctk.CTkImage(light_image=light, dark_image=dark,
+                                      size=(int(light.width * h / light.height), h))
+            ctk.CTkLabel(parent, image=self._logo,
+                         text="").pack(side="left", padx=(0, 12))
         except Exception:
             pass
 
