@@ -16,6 +16,8 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 
 **NETSTAT Monitor** replaces manual lookups with a clean desktop interface that scans all active TCP/UDP connections (`netstat -ano`), resolves process metadata automatically, and flags unrecognized processes so you can review them at a glance.
 
+<img width="1306" height="790" alt="Screenshot 2026-12-28 160931" src="https://github.com/user-attachments/assets/6060fc3b-1ac5-4a9e-952d-3e68c9f2046d" />
+
 ## Key Features
 
 * **Live Connection Telemetry:** Displays all active TCP/UDP connections along with their **Verdict**, **Protocol**, **Local Address**, **Remote Address**, **State**, **PID**, and **Process Name**.
