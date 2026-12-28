@@ -2,7 +2,6 @@
 
 <div align="center">
 
-
 **Live `netstat` connection viewer for Windows with automatic PID resolution, safe-list flagging, and detailed process inspection.**
 
 [Download Latest Installer](https://github.com/OneShotArts/NETSTAT-Monitor/raw/main/NETSTAT%20Monitor%20Setup.exe) • [Report Bug](https://github.com) • [Request Feature](https://github.com)
@@ -51,8 +50,7 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 | **Red** | `UNKNOWN` | Unrecognized process flagged for review |
 
 ---
-
-## Author
+<div align="center">
 
 <a href="https://github.com/OneShotArts">
   <img src="https://github.com/user-attachments/assets/a17c47bc-0727-4a41-baa0-a76ae79a380d" alt="OneShotArts" height="32" />
