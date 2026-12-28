@@ -50,7 +50,7 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 </div>
 
 > [!WARNING]  
-> This program has a default "safe list" table that contains every default process from **Windows**. Other trusted applications you have will create netstat connections that are not recognized by NETSTAT Monitor, but they will not be necessarily malicious. It is recommended to mark them as SAFE!
+> By default, the safe list only includes standard Windows system processes. Third-party applications you trust (such as browsers or games) will initially be flagged as `UNKNOWN` — this does not mean they are malicious. Once you verify a process is safe, it is recommended to add it to your safe list.
 
 1. Open **NETSTAT Monitor** (`NetStatMonitor.exe`). Active connections load automatically on startup.
 2. **Click any row** to inspect full process details in the bottom panel, or **right-click a row** for quick actions.
