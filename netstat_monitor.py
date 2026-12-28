@@ -12,8 +12,8 @@ import customtkinter as ctk
 
 APP_NAME = "Network Monitor"
 VERSION = "1.0.0"
-AUTHOR = "OneShotArts"
-REPO_URL = "https://github.com/OneShotArts/NETSTAT-Monitor"
+ACCENT = "#ff9000"
+ACCENT_HOVER = "#cc7400"
 ICON_FILE = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "icon.ico")
 
 BUILTIN_SAFE = {
@@ -211,20 +211,22 @@ class NetStatMonitor(ctk.CTk):
         top = ctk.CTkFrame(self, corner_radius=0, fg_color="transparent")
         top.pack(fill="x", padx=12, pady=(12, 4))
 
-        ctk.CTkButton(top, text="Refresh", width=90,
+        ctk.CTkButton(top, text="Refresh", width=90, fg_color=ACCENT,
+                      hover_color=ACCENT_HOVER,
                       command=self.refresh).pack(side="left")
-        ctk.CTkButton(top, text="Add to safe list", width=120,
+        ctk.CTkButton(top, text="Add to safe list", width=120, fg_color=ACCENT,
+                      hover_color=ACCENT_HOVER,
                       command=self._mark_safe).pack(side="left", padx=(8, 0))
         ctk.CTkButton(top, text="Remove from safe list", width=150,
+                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
                       command=self._mark_unsafe).pack(side="left", padx=(8, 0))
         ctk.CTkSwitch(top, text="Auto-refresh (10s)",
                       variable=self.auto_var).pack(side="left", padx=16)
 
-        self.theme_btn = ctk.CTkButton(top, text="", width=110,
+        self.theme_btn = ctk.CTkButton(top, text="", width=110, fg_color=ACCENT,
+                                       hover_color=ACCENT_HOVER,
                                        command=self._toggle_theme)
         self.theme_btn.pack(side="right", padx=(8, 0))
-        ctk.CTkButton(top, text="About", width=70, fg_color="transparent",
-                      border_width=1, command=self._show_about).pack(side="right", padx=(8, 0))
         self.status_lbl = ctk.CTkLabel(top, text="Loading process info…",
                                        text_color="gray")
         self.status_lbl.pack(side="right", padx=(8, 0))
@@ -294,11 +296,11 @@ class NetStatMonitor(ctk.CTk):
         pal = {
             "light": {"field": "#ffffff", "fg": "#1a1a1a",
                       "head_bg": "#e5e5e5", "head_fg": "#333333",
-                      "sel": "#3B8ED0", "sel_fg": "#ffffff",
+                      "sel": ACCENT, "sel_fg": "#ffffff",
                       "border": "#979DA2", "muted": "#5B5B5B"},
             "dark": {"field": "#1D1E1E", "fg": "#DCE4EE",
                      "head_bg": "#2B2B2B", "head_fg": "#DCE4EE",
-                     "sel": "#1F6AA5", "sel_fg": "#ffffff",
+                     "sel": ACCENT, "sel_fg": "#ffffff",
                      "border": "#565B5E", "muted": "#818181"},
         }["dark" if self.dark else "light"]
 
@@ -333,11 +335,11 @@ class NetStatMonitor(ctk.CTk):
         self.theme_btn.configure(text="Light mode" if self.dark else "Dark mode")
         self._set_titlebar_dark(self.dark)
 
-    def _set_titlebar_dark(self, dark, win=None):
+    def _set_titlebar_dark(self, dark):
         if os.name != "nt":
             return
         try:
-            hwnd = int((win or self).frame(), 16)
+            hwnd = int(self.frame(), 16)
             value = ctypes.c_int(1 if dark else 0)
             size = ctypes.sizeof(value)
             for attr in (20, 19):
@@ -457,27 +459,6 @@ class NetStatMonitor(ctk.CTk):
         save_theme("dark" if self.dark else "light")
         ctk.set_appearance_mode("dark" if self.dark else "light")
         self._apply_theme()
-
-    def _show_about(self):
-        win = ctk.CTkToplevel(self)
-        win.title(f"About {APP_NAME}")
-        win.geometry("400x280")
-        win.resizable(False, False)
-        win.transient(self)
-        win.grab_set()
-        win.after(300, lambda: self._set_titlebar_dark(self.dark, win))
-        box = ctk.CTkFrame(win, corner_radius=0, fg_color="transparent")
-        box.pack(fill="both", expand=True, padx=22, pady=20)
-        ctk.CTkLabel(box, text=APP_NAME,
-                     font=ctk.CTkFont(size=20, weight="bold")).pack(anchor="w")
-        ctk.CTkLabel(box, text=f"Version {VERSION}").pack(anchor="w")
-        ctk.CTkLabel(box, text=f"by {AUTHOR}").pack(anchor="w", pady=(0, 10))
-        ctk.CTkLabel(box, wraplength=340, justify="left",
-                     text="Live netstat viewer with safe-list flagging.\n"
-                          "Flags processes that are not in the safe list.").pack(anchor="w")
-        ctk.CTkLabel(box, text=REPO_URL, text_color="gray").pack(anchor="w", pady=(10, 0))
-        ctk.CTkButton(box, text="Close", width=90,
-                      command=win.destroy).pack(anchor="e", pady=(14, 0))
 
     def _context_menu(self, evt):
         row = self.tree.identify_row(evt.y)
