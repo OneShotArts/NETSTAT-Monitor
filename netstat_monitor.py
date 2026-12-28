@@ -195,6 +195,9 @@ class NetStatMonitor(ctk.CTk):
         self.dark = load_theme() == "dark"
         ctk.set_appearance_mode("dark" if self.dark else "light")
         ctk.set_default_color_theme("blue")
+        ctk.ThemeManager.theme["CTk"]["fg_color"][1] = "#0d0d0d"
+        ctk.ThemeManager.theme["CTkFrame"]["fg_color"][1] = "#161616"
+        self.configure(fg_color=("#ebebeb", "#0d0d0d"))
         self.user_safe = load_user_safe()
         self.pmap = {}
         self.conns = []
