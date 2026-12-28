@@ -233,7 +233,8 @@ class NetStatMonitor(ctk.CTk):
                            command=self._mark_unsafe)
         b3.pack(side="left", padx=(8, 0))
         ctk.CTkSwitch(top, text="Auto-refresh (10s)",
-                      variable=self.auto_var).pack(side="left", padx=16)
+                      variable=self.auto_var,
+                      progress_color=ACCENT).pack(side="left", padx=16)
 
         self.theme_btn = ctk.CTkButton(top, text="", width=110,
                                        font=self._btn_font, fg_color=ACCENT,

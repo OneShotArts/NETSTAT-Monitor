@@ -16,21 +16,17 @@ that is not in the safe list so you can review it at a glance.
 - Auto-refresh every 10 seconds (on by default)
 - Single-file Windows executable, no installation needed
 
-## Requirements
+## Install
 
-- Windows 10/11
-- Python 3.11+ (only to build from source)
-- `customtkinter` (only to build from source)
+1. Download `NETSTAT Monitor Setup.exe` from this repository:
+   [direct download link](https://github.com/OneShotArts/NETSTAT-Monitor/raw/main/NETSTAT%20Monitor%20Setup.exe)
+2. Run it — no admin rights, Python or other dependencies needed.
+3. Launch **NETSTAT Monitor** from the Start Menu (or the desktop, if you
+   ticked that option during setup).
 
-## Build from source
-
-```powershell
-pip install customtkinter pyinstaller
-.\build.ps1
-```
-
-The executable is produced at `dist\NetStatMonitor.exe`. If an `icon.ico`
-file is present next to the script, it is embedded automatically.
+The installer bundles the whole app, including the Python runtime.
+To remove it, use the Start Menu uninstall shortcut or
+Windows Settings → Apps.
 
 ## Usage
 
