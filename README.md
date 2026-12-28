@@ -55,6 +55,6 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 ## Author
 
 <a href="https://github.com/OneShotArts">
-  <img src="https://github.com/user-attachments/assets/a17c47bc-0727-4a41-baa0-a76ae79a380d" alt="OneShotArts" height="24" />
+  <img src="https://github.com/user-attachments/assets/a17c47bc-0727-4a41-baa0-a76ae79a380d" alt="OneShotArts" height="32" />
 </a>
 
