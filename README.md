@@ -1,16 +1,17 @@
-<img width="1500" height="500" alt="NETSTATGraphic" src="https://github.com/user-attachments/assets/55a39d7b-8f58-435c-9306-b238a0eef5a5" />
-
 <div align="center">
+<img width="400" alt="Light" src="https://github.com/user-attachments/assets/d5d75cee-4673-41e4-a391-6d9d0b7e7427" />
 
 **Live `netstat` connection viewer for Windows with automatic PID resolution, safe-list flagging, and detailed process inspection.**
 
-[Download Latest Installer](https://github.com/OneShotArts/NETSTAT-Monitor/raw/main/NETSTAT%20Monitor%20Setup.exe)
+**[Download Latest Installer](https://github.com/OneShotArts/NETSTAT-Monitor/raw/main/NETSTAT%20Monitor%20Setup.exe)**
 
 </div>
 
 ---
 
-## Overview
+<div align="center">
+
+# Overview
 
 Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you to manually cross-reference every number in Task Manager to identify active services.
 
@@ -18,7 +19,9 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 
 <img width="1306" height="790" alt="Screenshot 2026-12-28 160931" src="https://github.com/user-attachments/assets/6060fc3b-1ac5-4a9e-952d-3e68c9f2046d" />
 
-## Key Features
+# Key Features
+
+</div>
 
 * **Live Connection Telemetry:** Displays all active TCP/UDP connections along with their **Verdict**, **Protocol**, **Local Address**, **Remote Address**, **State**, **PID**, and **Process Name**.
 * **Deep Process Inspection:** Click any row to view the executable path, command line arguments, start time, and process owner in the bottom details panel.
@@ -28,7 +31,11 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 * **Persistent Theme Support:** Switch between **Dark** and **Light mode**, with your choice saved automatically between sessions.
 * **Self-Contained Setup:** Bundles the entire application and Python runtime into a single Windows installer—no external dependencies or admin rights required.
 
-## Installation
+<div align="center">
+
+# Installation
+
+</div>
 
 1. Download **`NETSTAT Monitor Setup.exe`** via the [Direct Download Link](https://github.com/OneShotArts/NETSTAT-Monitor/raw/main/NETSTAT%20Monitor%20Setup.exe).
 2. Run the installer—no administrator privileges, Python installation, or external dependencies are required.
@@ -36,11 +43,21 @@ Running standard `netstat` commands outputs raw Process IDs (PIDs), forcing you 
 
 > **Uninstalling:** Remove the application anytime using the Start Menu uninstall shortcut or via **Windows Settings > Apps**.
 
-## Usage
+<div align="center">
+
+# Usage
+
+</div>
+
+> [!WARNING]  
+> This program has a default "safe list" table that contains every default process from **Windows**. Other trusted applications you have will create netstat connections that are not recognized by NETSTAT Monitor, but they will not be necessarily malicious. It is recommended to mark them as SAFE!
 
 1. Open **NETSTAT Monitor** (`NetStatMonitor.exe`). Active connections load automatically on startup.
 2. **Click any row** to inspect full process details in the bottom panel, or **right-click a row** for quick actions.
 3. Use **Add to safe list** or **Remove from safe list** to manage which processes are trusted. Your custom rules are stored in `safe_list.json` next to the executable.
+
+<div align="center">
+
 
 ### Verdict Color Guide
 
